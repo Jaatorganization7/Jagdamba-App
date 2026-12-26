@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADMIN PANEL - JAGDAMBA TELECOM HYD</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#111;color:#fff}
+header{background:linear-gradient(180deg,#ff9800,#f44336);text-align:center;padding:12px 8px}
+header h1{margin:0;font-size:20px}header p{margin:3px 0 0;font-size:13px;font-weight:bold}
+#main{display:flex;align-items:flex-start}
+#side{width:112px;padding:8px 6px;position:sticky;top:0;background:#1a1a1a;min-height:100vh}
+.btn3d{display:block;width:100%;margin:0 0 14px;padding:17px 3px;border:0;border-radius:16px;
+background:linear-gradient(180deg,#ffd54f,#ff9800);color:#000;font-weight:bold;font-size:13px;
+box-shadow:0 6px 0 #bf360c;cursor:pointer}
+.btn3d.on{background:linear-gradient(180deg,#69f0ae,#00c853);box-shadow:0 6px 0 #00695c}
+#content{flex:1;padding:12px;min-width:0}
+.page{display:none}.page.on{display:block}
+h2{color:#69f0ae;margin:4px 0 12px;font-size:19px}
+.card{background:#1e1e1e;border:1px solid #333;border-radius:14px;padding:13px;margin-bottom:10px;line-height:1.6;word-break:break-word}
+.card b{color:#ffd54f}.link{color:#69f0ae;font-size:13px}
+input{width:100%;padding:14px;border:0;border-radius:14px;font-size:16px;margin:10px 0}
+.bigBtn,.copy{padding:14px;border:0;border-radius:14px;font-size:15px;font-weight:bold;cursor:pointer}
+.bigBtn{width:100%;background:linear-gradient(180deg,#ffd54f,#ff9800);box-shadow:0 5px 0 #bf360c}
+.copy{background:linear-gradient(180deg,#69f0ae,#00c853);box-shadow:0 4px 0 #00695c;margin-top:8px}
+.count{display:flex;gap:10px}.count .card{flex:1;text-align:center}
+.num{font-size:28px;font-weight:bold;color:#69f0ae}
+</style></head><body>
+<header><h1>🔐 ADMIN PANEL</h1><p>🧿 MERCURY MOBILE PARTS 🧿 JAGDAMBA TELECOM HYD</p></header>
+
+<div id="main">
+<div id="side">
+<button class="btn3d on" onclick="page('home',this)">🏠<br>HOME</button>
+<button class="btn3d" onclick="page('ledger',this)">📒<br>LEDGER</button>
+<button class="btn3d" onclick="page('transaction',this)">💳<br>TRANSACTION</button>
+<button class="btn3d" onclick="page('parties',this)">👥<br>PARTIES</button>
+<button class="btn3d" onclick="page('setting',this)">⚙️<br>SETTING</button>
+</div>
+
+<div id="content">
+<div id="home" class="page on">
+<h2>🏠 HOME</h2>
+<input id="code" type="password" placeholder="🔑 Admin Code Dalo">
+<button class="bigBtn" onclick="loadAdmin()">DATA LOAD KARO</button>
+<div class="count" style="margin-top:12px">
+<div class="card"><div class="num" id="orderCount">0</div>Total Order</div>
+<div class="card"><div class="num" id="partyCount">0</div>Total Party</div>
+</div>
+<div id="homeOrders"></div>
+</div>
+
+<div id="ledger" class="page"><h2>📒 LEDGER</h2><div id="ledgerList">Pehle HOME me Admin Code dalke DATA LOAD KARO</div></div>
+<div id="transaction" class="page"><h2>💳 TRANSACTION</h2><div id="orders">Pehle HOME me Admin Code dalke DATA LOAD KARO</div></div>
+<div id="parties" class="page"><h2>👥 PARTIES</h2><div id="partyList">Pehle HOME me Admin Code dalke DATA LOAD KARO</div></div>
+
+<div id="setting" class="page"><h2>⚙️ SETTING</h2>
+<div class="card"><b>Customer App Link</b><br><span class="link">https://prakashkumar27356-hue.github.io/Jagdamba-App/</span></div>
+<div class="card"><b>Party Add:</b> Google Sheet ke PARTY tab me PartyName, Phone, City, PartyCode dalo.</div>
+<div class="card"><b>Stock/Rate:</b> Google Sheet me badlo, app me apne aap update hoga.</div>
+<div class="card">🔐 Admin link aur Admin Code customer ko mat do.</div>
+</div>
+</div></div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbxvOzMP77adJEnvhs2Rx-Fts-wc80beVttJWEr2c5VkL5roJ0MzSWCH4r5FNACkcFTviw/exec";
+const APP="https://prakashkumar27356-hue.github.io/Jagdamba-App/";
+function page(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));
+document.getElementById(id).classList.add("on");
+document.querySelectorAll("#side .btn3d").forEach(b=>b.classList.remove("on"));
+btn.classList.add("on");}
+function orderCard(o){
+return '<div class="card"><b>'+(o["Customer Name"]||o["Party"]||"")+'</b> | '+(o["Phone"]||"")+
+'<br><small>'+(o["Date"]||"")+'</small><br>'+String(o["Order"]||"").replace(/\n/g,"<br>")+'</div>';}
+function loadAdmin(){
+let code=document.getElementById("code").value.trim();
+if(!code){alert("Admin Code dalo");return;}
+document.getElementById("homeOrders").innerHTML="⏳ Loading...";
+fetch(API+"?type=orders&code="+encodeURIComponent(code)).then(r=>r.json()).then(d=>{
+document.getElementById("orderCount").innerText=d.length;
+document.getElementById("orders").innerHTML=d.length?d.map(orderCard).join(""):"❌ Order Nahi / Code Galat";
+document.getElementById("homeOrders").innerHTML="<h2>🆕 Naya Order</h2>"+(d.length?d.slice(0,5).map(orderCard).join(""):"❌ Koi Order Nahi");
+let ledger={};
+d.forEach(o=>{let n=o["Customer Name"]||"Unknown";
+if(!ledger[n])ledger[n]={count:0,phone:o["Phone"]||"",last:o["Date"]||""};ledger[n].count++;});
+document.getElementById("ledgerList").innerHTML=Object.keys(ledger).length?
+Object.entries(ledger).map(([n,v])=>'<div class="card"><b>'+n+'</b> | '+v.phone+
+'<br>Total Order: <b>'+v.count+'</b><br><small>Last: '+v.last+'</small></div>').join(""):"❌ Koi Ledger Nahi";
+}).catch(e=>alert("Load Nahi Hua: "+e));
+fetch(API+"?type=partyall&code="+encodeURIComponent(code)).then(r=>r.json()).then(d=>{
+document.getElementById("partyCount").innerText=d.length;
+document.getElementById("partyList").innerHTML=d.length?d.map(p=>{
+let link=APP+"?code="+encodeURIComponent(p["PartyCode"]||"");
+return '<div class="card"><b>'+(p["PartyName"]||"")+'</b> | '+(p["Phone"]||"")+' | '+(p["City"]||"")+
+'<br>Code: <b>'+(p["PartyCode"]||"")+'</b><br><span class="link">'+link+'</span>'+
+'<br><button class="copy" onclick="navigator.clipboard.writeText(\''+link+'\');alert(\'Link Copy Ho Gaya\')">📋 LINK COPY</button></div>';
+}).join(""):"❌ Koi Party Nahi";
+}).catch(e=>{});
+}
+</script></body></html>
