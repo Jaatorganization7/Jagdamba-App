@@ -1,105 +1,189 @@
-:12px;color:#fff3e0}
-#search{width:94%;margin:10px 3%;padding:14px;border-radius:14px;border:0;font-size:17px}
-.wrap{display:flex;align-items:flex-start}
-.side{width:88px;position:sticky;top:0;height:100vh;overflow-y:auto;padding:6px;background:#1a1a1a}
-.btn3d{display:block;width:100%;margin:11px 0;padding:17px 3px;border:0;border-radius:15px;
-background:linear-gradient(145deg,#ffd54f,#ff8f00);color:#000;font-weight:bold;font-size:14px;
-box-shadow:0 6px 0 #bf360c,0 10px 18px rgba(0,0,0,.7);cursor:pointer}
-.btn3d:active{transform:translateY(5px);box-shadow:0 1px 0 #bf360c}
-.btn3d.on{background:linear-gradient(145deg,#69f0ae,#00c853);box-shadow:0 6px 0 #00695c,0 10px 18px rgba(0,0,0,.7)}
-#list{flex:1;padding:8px;min-width:0}
-.item{background:linear-gradient(145deg,#2b2b2b,#1c1c1c);margin:9px 0;padding:13px;border-radius:15px;
-display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 4px 10px #000}
-.item b{font-size:16px}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERCURY MOBILE PARTS - JAGDAMBA TELECOM HYD</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#111;color:#fff}
+header{background:linear-gradient(180deg,#ff9800,#f44336);text-align:center;padding:14px 8px;position:sticky;top:0;z-index:50}
+header h1{margin:0;font-size:21px}
+header h2{margin:2px 0;font-size:19px}
+header p{margin:4px 0 0;font-size:12px;font-weight:bold}
+#search{width:94%;margin:12px 3%;padding:14px;border:0;border-radius:25px;font-size:16px;outline:none}
+#main{display:flex;align-items:flex-start}
+#side{width:108px;padding:6px;position:sticky;top:118px;max-height:60vh;overflow-y:auto}
+#list{flex:1;padding:6px;min-height:45vh}
+.btn3d{display:block;width:100%;margin:0 0 14px;padding:16px 4px;border:0;border-radius:16px;
+background:linear-gradient(180deg,#ffd54f,#ff9800);color:#000;font-weight:bold;font-size:15px;
+box-shadow:0 6px 0 #bf360c;cursor:pointer;word-break:break-word}
+.btn3d:active{transform:translateY(4px);box-shadow:0 2px 0 #bf360c}
+.btn3d.on{background:linear-gradient(180deg,#69f0ae,#00c853);box-shadow:0 6px 0 #00695c}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;
+background:#1e1e1e;border:1px solid #333;border-radius:14px;padding:12px;margin-bottom:10px}
+.item b{font-size:15px}
 .rate{color:#ffd54f;font-weight:bold}
-.qty{display:flex;align-items:center;gap:6px}
-.qty button{width:36px;height:36px;border:0;border-radius:10px;font-size:19px;font-weight:bold;
-background:linear-gradient(145deg,#ffd54f,#ff8f00);box-shadow:0 4px 0 #bf360c;cursor:pointer}
-.qty button:active{transform:translateY(3px);box-shadow:0 1px 0 #bf360c}
-.qty span{min-width:24px;text-align:center;font-weight:bold;font-size:17px}
-#cart{position:fixed;bottom:0;left:0;right:0;background:#000;padding:11px;border-top:3px solid #ff9800;z-index:9}
-#cart input{width:48%;padding:11px;border-radius:10px;border:0;margin-bottom:8px;font-size:15px}
-#ct{font-size:14px;margin:4px 0 8px;color:#ffd54f}
-#orderBtn{background:linear-gradient(145deg,#69f0ae,#00c853);border:0;padding:15px;width:100%;
-border-radius:14px;font-weight:bold;font-size:17px;box-shadow:0 6px 0 #00695c;cursor:pointer}
-#orderBtn:active{transform:translateY(5px);box-shadow:0 1px 0 #00695c}
-.space{height:190px}
+.badge{display:inline-block;background:#333;color:#69f0ae;border-radius:8px;padding:2px 8px;margin-top:5px;font-size:13px}
+.nostock{color:#ff5252;font-weight:bold}
+.qty{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.qty button{width:38px;height:38px;border:0;border-radius:12px;font-size:20px;font-weight:bold;
+background:linear-gradient(180deg,#69f0ae,#00c853);box-shadow:0 4px 0 #00695c;cursor:pointer;color:#000}
+.qty button:active{transform:translateY(3px);box-shadow:0 1px 0 #00695c}
+.qty span{min-width:22px;text-align:center;font-weight:bold}
+#policyBtn{width:94%;margin:14px 3% 16px;padding:14px;border:0;border-radius:16px;
+background:linear-gradient(180deg,#ffd54f,#ff9800);color:#000;font-weight:bold;font-size:16px;
+box-shadow:0 5px 0 #bf360c;cursor:pointer}
+#bottom{position:sticky;bottom:0;background:#111;border-top:3px solid #ff9800;padding:10px;z-index:50}
+#party{width:100%;padding:13px;border:0;border-radius:14px;font-size:15px;margin-bottom:8px;background:#fff;color:#000;font-weight:bold}
+.row{display:flex;gap:8px}
+.row input{flex:1;width:50%;padding:13px;border:0;border-radius:14px;font-size:15px;outline:none;background:#eee}
+#ct{color:#ffd54f;margin:8px 2px;font-size:14px;word-break:break-word}
+#orderBtn{width:100%;padding:16px;border:0;border-radius:16px;font-size:17px;font-weight:bold;
+background:linear-gradient(180deg,#69f0ae,#00c853);color:#003d99;box-shadow:0 6px 0 #00695c;cursor:pointer}
+#orderBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #00695c}
+#policy{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;overflow-y:auto;padding:16px}
+.policyBox{background:#1e1e1e;border:2px solid #ff9800;border-radius:18px;padding:18px;max-width:520px;margin:20px auto;line-height:1.6}
+.policyBox h2{text-align:center;color:#ffd54f;margin-top:0}
+.policyBox h3{text-align:center;margin:0}
+.closeBtn{width:100%;padding:15px;border:0;border-radius:14px;font-size:16px;font-weight:bold;
+background:linear-gradient(180deg,#69f0ae,#00c853);color:#000;box-shadow:0 5px 0 #00695c;cursor:pointer}
 </style>
 </head>
 <body>
-<header>🧿 MERCURY MOBILE PARTS 🧿<br>JAGDAMBA TELECOM HYD<br>
-<small>EVERY MODEL ORDER TYPING ME BRAND SATHME LIKHO</small></header>
+
+<header>
+<h1>🧿 MERCURY MOBILE PARTS 🧿</h1>
+<h2>JAGDAMBA TELECOM HYD</h2>
+<p>EVERY MODEL ORDER TYPING ME BRAND SATHME LIKHO</p>
+</header>
 
 <input id="search" placeholder="🔍 Model Search - Y20, A15, MINOTE10" oninput="show()">
 
-<div class="wrap">
-  <div class="side" id="side"></div>
+<div id="main">
+  <div id="side"></div>
   <div id="list">⏳ Item Loading...</div>
 </div>
-<div class="space"></div>
 
-<div id="cart">
-  <input id="nm" placeholder="Customer Name">
-  <input id="ph" placeholder="Phone Number">
+<button id="policyBtn" onclick="document.getElementById('policy').style.display='block'">
+🔒 POLICY / SECURITY - Customer Ke Liye
+</button>
+
+<div id="bottom">
+  <select id="party">
+    <option value="">👥 Party Loading...</option>
+  </select>
+  <div class="row">
+    <input id="nm" placeholder="Customer Name" readonly>
+    <input id="ph" placeholder="Phone Number" type="tel" readonly>
+  </div>
   <div id="ct">Cart: 0 Item</div>
-  <button id="orderBtn" onclick="order()">📲 WHATSAPP ORDER BHEJO</button>
+  <button id="orderBtn" onclick="order()">📲 【entity-WHATSAPP¦canonical_name=WhatsApp】 ORDER BHEJO</button>
+</div>
+
+<div id="policy">
+  <div class="policyBox">
+    <h2>🔒 POLICY / SECURITY</h2>
+    <h3>🧿 MERCURY MOBILE PARTS 🧿<br>JAGDAMBA TELECOM HYD</h3>
+    <p><b>1. Customer Data Save</b><br>Order karne par aapka <b>Name, Phone Number aur Order</b> hamare Admin Panel me save hota hai, taaki order confirm aur parcel bhej sakein.</p>
+    <p><b>2. Data Kisi Ko Nahi Diya Jayega</b><br>Aapka number aur order kisi third party ko <b>nahi</b> diya jayega, na becha jayega. Sirf shop owner (Admin) dekh sakta hai. Aapko sirf apni Party dikhegi, dusri party nahi.</p>
+    <p><b>3. Order Confirm</b><br>App se order bhejne par order 【entity-WhatsApp¦canonical_name=WhatsApp】 par bhi aayega aur Admin Panel me bhi save hoga. Admin confirm karke call / 【entity-WhatsApp¦canonical_name=WhatsApp】 karega.</p>
+    <p><b>4. Rate Aur Stock</b><br>Rate aur Stock roz badal sakta hai. Jis item par <b class="nostock">❌ NO STOCK</b> hai uska order nahi hoga. Final rate order confirm hone par pakka hoga.</p>
+    <p><b>5. Brand Sath Me Likho</b><br>EVERY MODEL ORDER TYPING ME BRAND SATHME LIKHO. Galat model order hone par return / exchange nahi hoga.</p>
+    <p><b>6. Parcel / Transport</b><br>Parcel ke baad LR / Tracking 【entity-WhatsApp¦canonical_name=WhatsApp】 par di jayegi. Damage ho to turant photo ke sath inform karo.</p>
+    <p><b>7. Security</b><br>Is app me payment, OTP ya bank detail <b>kabhi mat dalo</b>. Shop kabhi OTP nahi mangegi. Apna Party link kisi dusre ko mat do.</p>
+    <p style="text-align:center"><b>📲 Order / Help: 【entity-WhatsApp¦canonical_name=WhatsApp】 6376014835</b></p>
+    <button class="closeBtn" onclick="document.getElementById('policy').style.display='none'">✅ SAMAJH GAYA - BAND KARO</button>
+  </div>
 </div>
 
 <script>
-const API = "https://script.google.com/macros/s/AKfycbxvOzMP77adJEnvhs2Rx-Fts-wc80beVttJWEr2c5VkL5roJ0MzSWCH4r5FNACkcFTviw/exec";
-let items = [], cat = "ALL", cart = {};
+const API="https://script.google.com/macros/s/AKfycbxvOzMP77adJEnvhs2Rx-Fts-wc80beVttJWEr2c5VkL5roJ0MzSWCH4r5FNACkcFTviw/exec";
+let items=[],cat="ALL",cart={},parties=[];
 
-fetch(API).then(r => r.json()).then(d => {
-  items = d; buttons(); show();
-}).catch(() => {
-  document.getElementById("list").innerHTML =
-  "❌ Sheet Connect Nahi Hui<br><br>Apps Script me naya Code.gs dalke<br><b>Deploy → New version</b> karo";
+// ITEM LIST LOAD
+fetch(API).then(r=>r.json()).then(d=>{
+  items=d.filter(x=>x&&(x.name||x.ItemName)).map((x,i)=>{
+    x.id=i;
+    x.name=String(x.name||x.ItemName||"").trim();
+    x.category=String(x.category||x.Category||"OTHER").trim()||"OTHER";
+    x.rate=x.rate||x.Rate||"";
+    return x;
+  }).filter(x=>x.name);
+  buttons();show();
+}).catch(e=>{
+  document.getElementById("list").innerHTML="❌ Sheet Connect Nahi Hui<br>"+e;
+});
+
+// PARTY - SIRF APNI PARTY, LINK KE CODE SE
+let myCode=new URLSearchParams(location.search).get("code")||"";
+fetch(API+"?type=party&code="+encodeURIComponent(myCode))
+.then(r=>r.json()).then(d=>{
+  parties=d;
+  let sel=document.getElementById("party");
+  if(d.length==1){
+    sel.innerHTML='<option value="0">👥 '+d[0].party+(d[0].city?" - "+d[0].city:"")+'</option>';
+    sel.disabled=true;
+    document.getElementById("nm").value=d[0].party;
+    document.getElementById("ph").value=d[0].phone;
+  }else{
+    sel.innerHTML='<option value="">❌ Party Link Galat Hai - Shop Se Sahi Link Lo</option>';
+    sel.disabled=true;
+  }
+}).catch(e=>{
+  document.getElementById("party").innerHTML='<option value="">❌ Party Load Nahi Hui</option>';
 });
 
 function buttons(){
-  let cats = ["ALL", ...new Set(items.map(x => x.category))];
-  document.getElementById("side").innerHTML = cats.map(c =>
-    `<button class="btn3d ${c==cat?'on':''}" onclick="cat='${c}';buttons();show()">${c}</button>`
+  let cats=["ALL",...new Set(items.map(x=>x.category))];
+  document.getElementById("side").innerHTML=cats.map(c=>
+    '<button class="btn3d '+(c==cat?'on':'')+'" onclick="cat=this.innerText;buttons();show()">'+c+'</button>'
   ).join("");
 }
 
 function show(){
-  let q = document.getElementById("search").value.toUpperCase();
-  let html = items
-    .filter(x => (cat=="ALL" || x.category==cat) && x.name.toUpperCase().includes(q))
-    .map(x => {
-      let n = x.name.replace(/'/g,"");
-      return `<div class="item">
-        <div><b>${x.name}</b><br><span class="rate">Rate: ${x.rate}</span></div>
-        <div class="qty">
-          <button onclick="chg('${n}',-1)">−</button>
-          <span>${cart[n]||0}</span>
-          <button onclick="chg('${n}',1)">+</button>
-        </div></div>`;
-    }).join("");
-  document.getElementById("list").innerHTML = html || "❌ No Item Found";
+  let q=document.getElementById("search").value.toUpperCase();
+  let html=items.filter(x=>(cat=="ALL"||x.category==cat)&&x.name.toUpperCase().includes(q))
+  .map(x=>{
+    let extra="";
+    Object.keys(x).forEach(function(k){
+      if(["Category","ItemName","Rate","category","name","rate","id"].includes(k))return;
+      if(x[k]===""||x[k]==null)return;
+      let lk=k.toLowerCase();
+      if(lk=="photo"||lk=="image"){
+        extra+='<br><img src="'+x[k]+'" style="width:90px;border-radius:10px;margin-top:6px">';
+      }else{
+        extra+='<br><span class="badge">'+k+': '+x[k]+'</span>';
+      }
+    });
+    let noStock=(String(x.Stock)=="0"||String(x.stock)=="0");
+    return '<div class="item"><div><b>'+x.name+'</b><br><span class="rate">Rate: '+x.rate+'</span>'+extra+
+    (noStock?'<br><span class="nostock">❌ NO STOCK</span>':'')+'</div>'+
+    '<div class="qty"><button onclick="chg('+x.id+',-1)">−</button><span>'+(cart[x.id]||0)+'</span>'+
+    '<button onclick="'+(noStock?"alert('No Stock')":"chg("+x.id+",1)")+'">+</button></div></div>';
+  }).join("");
+  document.getElementById("list").innerHTML=html||"❌ No Item Found";
 }
 
-function chg(n,d){
-  cart[n] = (cart[n]||0) + d;
-  if(cart[n] <= 0) delete cart[n];
-  let total = Object.values(cart).reduce((a,b)=>a+b,0);
-  document.getElementById("ct").innerText =
-    "Cart: " + total + " Item | " +
-    Object.entries(cart).map(([k,v]) => k+" x"+v).join(", ");
+function chg(id,d){
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0)delete cart[id];
+  let total=Object.values(cart).reduce((a,b)=>a+b,0);
+  let detail=Object.entries(cart).map(([id,v])=>items[id].name+" x"+v).join(", ");
+  document.getElementById("ct").innerText="Cart: "+total+" Item"+(detail?" | "+detail:"");
   show();
 }
 
 function order(){
-  let nm = document.getElementById("nm").value.trim();
-  let ph = document.getElementById("ph").value.trim();
-  if(!nm || !ph){ alert("Pehle Name aur Phone dalo"); return; }
-  if(Object.keys(cart).length==0){ alert("Pehle item select karo"); return; }
-  let txt = "🧿 MERCURY ORDER 🧿\nName: " + nm + "\nPhone: " + ph + "\n" +
-    Object.entries(cart).map(([k,v],i) => (i+1)+". "+k+" - "+v+" PC").join("\n");
+  let nm=document.getElementById("nm").value.trim();
+  let ph=document.getElementById("ph").value.trim();
+  if(!nm||!ph){alert("Party Link Galat Hai - Shop Se Sahi Link Lo");return;}
+  if(Object.keys(cart).length==0){alert("Pehle item select karo");return;}
+  let txt="🧿 MERCURY ORDER 🧿\nParty: "+nm+"\nPhone: "+ph+"\n"+
+    Object.entries(cart).map(([id,v],i)=>(i+1)+". "+items[id].name+" - "+v+" PC").join("\n");
   fetch(API,{method:"POST",mode:"no-cors",
     body:JSON.stringify({name:nm,phone:ph,order:txt,total:""})});
-  location.href = "https://wa.me/916376014835?text=" + encodeURIComponent(txt);
+  location.href="https://wa.me/916376014835?text="+encodeURIComponent(txt);
 }
 </script>
 </body>
