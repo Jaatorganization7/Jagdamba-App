@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORDER TRACKING - JAGDAMBA TELECOM HYD</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#111;color:#fff;padding:14px}
+h1{text-align:center;font-size:21px;color:#ffd54f}
+.sub{text-align:center;font-weight:bold;margin-bottom:14px}
+.card{background:#1e1e1e;border:1px solid #333;border-radius:14px;padding:14px;margin-bottom:11px;line-height:1.7;word-break:break-word}
+.card b{color:#ffd54f}
+.status{background:linear-gradient(180deg,#69f0ae,#00c853);color:#000;font-weight:bold;padding:10px;border-radius:12px;text-align:center;font-size:17px;margin-bottom:10px}
+input{width:100%;padding:14px;border:0;border-radius:14px;font-size:16px;margin:10px 0}
+button{width:100%;padding:15px;border:0;border-radius:14px;font-size:16px;font-weight:bold;background:linear-gradient(180deg,#ffd54f,#ff9800);box-shadow:0 5px 0 #bf360c;cursor:pointer}
+</style></head><body>
+<h1>📦 ORDER TRACKING</h1>
+<div class="sub">🧿 MERCURY MOBILE PARTS 🧿<br>JAGDAMBA TELECOM HYD</div>
+<div id="box"></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbxvOzMP77adJEnvhs2Rx-Fts-wc80beVttJWEr2c5VkL5roJ0MzSWCH4r5FNACkcFTviw/exec";
+let code=new URLSearchParams(location.search).get("code")||"";
+function show(){
+ if(!code){
+  document.getElementById("box").innerHTML=
+  '<div class="card">Apna Party Code dalo<input id="c" placeholder="Party Code">'+
+  '<button onclick="code=document.getElementById(\'c\').value.trim();show()">📦 TRACKING DEKHO</button></div>';
+  return;
+ }
+ document.getElementById("box").innerHTML="⏳ Loading...";
+ fetch(API+"?type=track&code="+encodeURIComponent(code))
+ .then(r=>r.json()).then(d=>{
+  document.getElementById("box").innerHTML=d.length?d.map(o=>
+   '<div class="card"><div class="status">'+(o["Status"]||"📥 Order Mila")+'</div>'+
+   '<b>'+(o["Customer Name"]||o["Party"]||"")+'</b> | '+(o["Phone"]||"")+
+   '<br><small>'+(o["Date"]||"")+'</small><br>'+
+   String(o["Order"]||"").replace(/\n/g,"<br>")+'</div>'
+  ).join(""):"❌ Is Code par koi Order nahi mila";
+ }).catch(e=>document.getElementById("box").innerHTML="❌ Load nahi hua");
+}
+show();
+</script></body></html>
